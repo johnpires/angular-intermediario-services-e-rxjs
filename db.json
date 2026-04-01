@@ -1,0 +1,36 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Estudar Services no Angular",
+      "description": "Criar e injetar services, entender hierarquia de injetores",
+      "completed": true,
+      "createdAt": "2024-01-15T10:00:00.000Z",
+      "updatedAt": "2024-01-15T14:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Praticar operadores RxJS",
+      "description": "switchMap, mergeMap, combineLatest, BehaviorSubject",
+      "completed": false,
+      "createdAt": "2024-01-16T09:00:00.000Z",
+      "updatedAt": "2024-01-16T09:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Implementar HttpClient com interceptors",
+      "description": "Criar interceptor de autenticação e logging",
+      "completed": false,
+      "createdAt": "2024-01-17T11:00:00.000Z",
+      "updatedAt": "2024-01-17T11:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Usar async pipe nos templates",
+      "description": "Eliminar subscriptions manuais usando async pipe",
+      "completed": false,
+      "createdAt": "2024-01-18T08:00:00.000Z",
+      "updatedAt": "2024-01-18T08:00:00.000Z"
+    }
+  ]
+}

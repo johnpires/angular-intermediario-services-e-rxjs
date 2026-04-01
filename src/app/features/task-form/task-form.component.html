@@ -1,0 +1,36 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="task-form">
+  <div class="form-group">
+    <label for="title">Título *</label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      placeholder="Digite o título da tarefa..."
+      class="form-input"
+      [class.invalid]="titleControl.invalid && titleControl.touched"
+    />
+    <small class="error-msg" *ngIf="titleControl.errors?.['required'] && titleControl.touched">
+      O título é obrigatório.
+    </small>
+    <small class="error-msg" *ngIf="titleControl.errors?.['minlength'] && titleControl.touched">
+      O título deve ter pelo menos 3 caracteres.
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Descrição (opcional)</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      placeholder="Descreva a tarefa..."
+      class="form-input"
+      rows="3"
+    ></textarea>
+  </div>
+
+  <p class="form-error" *ngIf="error">{{ error }}</p>
+
+  <button type="submit" class="btn-submit" [disabled]="form.invalid || submitting">
+    {{ submitting ? 'Salvando...' : 'Adicionar Tarefa' }}
+  </button>
+</form>

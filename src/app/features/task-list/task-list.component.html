@@ -1,0 +1,67 @@
+<div class="task-manager">
+  <header class="task-header">
+    <h1>Gerenciador de Tarefas</h1>
+    <span class="badge" *ngIf="(activeCount$ | async) as count">
+      {{ count }} {{ count === 1 ? 'pendente' : 'pendentes' }}
+    </span>
+  </header>
+
+  <!-- Barra de busca com debounce -->
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Buscar tarefas..."
+      [formControl]="searchControl"
+      class="search-input"
+    />
+  </div>
+
+  <!-- Botão para abrir formulário de nova tarefa -->
+  <button class="btn-add" (click)="showForm = !showForm">
+    {{ showForm ? 'Cancelar' : '+ Nova Tarefa' }}
+  </button>
+
+  <!-- Formulário de criação (condicional) -->
+  <app-task-form
+    *ngIf="showForm"
+    (created)="showForm = false"
+  />
+
+  <!-- Filtros -->
+  <div class="filters" *ngIf="filter$ | async as currentFilter">
+    <button
+      [class.active]="currentFilter === 'all'"
+      (click)="setFilter('all')">Todas</button>
+    <button
+      [class.active]="currentFilter === 'active'"
+      (click)="setFilter('active')">Ativas</button>
+    <button
+      [class.active]="currentFilter === 'completed'"
+      (click)="setFilter('completed')">Concluídas</button>
+  </div>
+
+  <!-- Estado de carregamento -->
+  <div class="loading" *ngIf="loading$ | async">
+    Carregando tarefas...
+  </div>
+
+  <!-- Lista de tarefas — usa async pipe para inscrever no Observable -->
+  <ng-container *ngIf="filteredTasks$ | async as tasks">
+    <ul class="task-list" *ngIf="tasks.length > 0; else empty">
+      <app-task-item
+        *ngFor="let task of tasks; trackBy: trackById"
+        [task]="task"
+      />
+    </ul>
+
+    <ng-template #empty>
+      <p class="empty-state">Nenhuma tarefa encontrada.</p>
+    </ng-template>
+
+    <footer class="task-footer" *ngIf="tasks.length > 0">
+      <button class="btn-clear" (click)="clearCompleted()">
+        Limpar concluídas
+      </button>
+    </footer>
+  </ng-container>
+</div>

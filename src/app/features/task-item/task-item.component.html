@@ -1,0 +1,35 @@
+<li class="task-item" [class.completed]="task.completed">
+  <input
+    type="checkbox"
+    [checked]="task.completed"
+    (change)="toggle()"
+    class="task-checkbox"
+  />
+
+  <!-- Modo de visualização -->
+  <ng-container *ngIf="!isEditing">
+    <span class="task-title" (dblclick)="startEdit()">
+      {{ task.title }}
+    </span>
+    <span class="task-desc" *ngIf="task.description">
+      {{ task.description }}
+    </span>
+  </ng-container>
+
+  <!-- Modo de edição (duplo clique) -->
+  <input
+    *ngIf="isEditing"
+    type="text"
+    [(ngModel)]="editTitle"
+    (keyup.enter)="saveEdit()"
+    (keyup.escape)="cancelEdit()"
+    (blur)="saveEdit()"
+    class="edit-input"
+    autofocus
+  />
+
+  <div class="task-actions">
+    <button class="btn-edit" (click)="startEdit()" *ngIf="!isEditing" title="Editar">✏️</button>
+    <button class="btn-delete" (click)="delete()" title="Excluir">🗑️</button>
+  </div>
+</li>
